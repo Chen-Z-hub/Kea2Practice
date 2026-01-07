@@ -14,7 +14,7 @@ class Omni_Notes_Sample(unittest.TestCase):
     @prob(0.5)
     @precondition(
         lambda self: self.d(description="Navigate up").exists
-    )
+    )#在sending monkeyEcent后还会选中这里几个调过来
     def test_goBack(self):
         print("Navigate back")
         self.d(description="Navigate up").click()

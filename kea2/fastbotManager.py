@@ -29,6 +29,7 @@ class FastbotManager:
         self.port = None
         self.thread = None
         self._device_output_dir = None
+        print("fastbotManager.py-FastbotManager被调用到,并且调用ADBDevice.setDevice函数")
         ADBDevice.setDevice(options.serial, options.transport_id)
         self.dev = ADBDevice()
         self.android_release = parse_version(self.dev.getprop("ro.build.version.release"))

@@ -57,6 +57,7 @@ def precondition(precond: Callable[[Any], bool]) -> Callable:
     @precondition specifies when the property could be executed.
     A property could have multiple preconditions, each of which is specified by @precondition.
     """
+    print("keaUtils.py-precondition函数被调用到")
     def accept(f):
         preconds = getattr(f, PRECONDITIONS_MARKER, tuple())
         setattr(f, PRECONDITIONS_MARKER, preconds + (precond,))
@@ -70,6 +71,7 @@ def prob(p: float):
 
     @prob specify the propbability of execution when a property is satisfied.
     """
+    print("keaUtils.py-prob函数被调用到")
     p = float(p)
     if not 0 < p <= 1.0:
         raise ValueError("The propbability should between 0 and 1")
@@ -86,6 +88,7 @@ def max_tries(n: int):
 
     @max_tries specify the maximum tries of executing a property.
     """
+    print("keaUtils.py-max_tries函数被调用到")
     n = int(n)
     if not n > 0:
         raise ValueError("The maxium tries should be a positive integer.")
@@ -102,7 +105,7 @@ def interruptable(strategy='default'):
 
     @interruptable specify the propbability of **fuzzing** when calling every line of code in a property.
     """
-
+    print("keaUtils.py-interruptable函数被调用到")
     def decorator(func):
         setattr(func, INTERRUPTABLE_MARKER, True)
         setattr(func, 'strategy', strategy)
@@ -391,6 +394,7 @@ class KeaOptionSetter:
 
     @classmethod
     def setOptions(cls, options: Options):
+        print("keaUtils.py-setOptions函数被调用到")
         if not isinstance(options.packageNames, list) and len(options.packageNames) > 0:
             raise ValueError("packageNames should be given in a list.")
         if options.Driver is not None and options.agent == "native":
@@ -450,7 +454,7 @@ class KeaTestRunner(TextTestRunner, KeaOptionSetter):
                         category=DeprecationWarning,
                         message=r"Please use assert\w+ instead.",
                     )
-
+            print("keaUtils.py-KeaTestRunnerd调用了FastbotManager")
             fb = FastbotManager(self.options, LOGFILE)
             fb.start()
 
@@ -587,11 +591,11 @@ class KeaTestRunner(TextTestRunner, KeaOptionSetter):
         }
 
     def getValidProperties(self, xml_raw: str, result: JsonResult) -> PropertyStore:
-
+        print("getValidProperties函数调用U2Driver的getStaticChecker函数")
         staticCheckerDriver = U2Driver.getStaticChecker(hierarchy=xml_raw)
 
         validProps: PropertyStore = dict()
-        for propName, test in self.allProperties.items():
+        for propName, test in self.allProperties.items():#这块看起来和决定做种会调用那个方法有关
             valid = True
             prop = getattr(test, propName)
             p = getattr(prop, PROB_MARKER, 1)
@@ -674,6 +678,7 @@ class KeaTestRunner(TextTestRunner, KeaOptionSetter):
     @property
     def _blockWidgetFuncs(self):
         """
+        控件屏蔽规则
         load and process blocking functions from widget.block.py configuration file.
 
         Returns:
@@ -735,7 +740,7 @@ class KeaTestRunner(TextTestRunner, KeaOptionSetter):
            """
         def _get_xpath_widgets(func):
             blocked_set = set()
-            script_driver = self.options.Driver.getScriptDriver()
+            script_driver = self.options.Driver.getScriptDriver() #abdDriver里的调用
             preconds = getattr(func, PRECONDITIONS_MARKER, [])
 
             def preconds_pass(preconds):
@@ -750,7 +755,7 @@ class KeaTestRunner(TextTestRunner, KeaOptionSetter):
 
             if preconds_pass(preconds):
                 try:
-                    _widgets = func(U2Driver.getStaticChecker())
+                    _widgets = func(U2Driver.getStaticChecker())#U2Driver里的调用
                     _widgets = _widgets if isinstance(_widgets, list) else [_widgets]
                     for w in _widgets:
                         if isinstance(w, (StaticU2UiObject, StaticXpathObject)):

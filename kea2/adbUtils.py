@@ -23,6 +23,7 @@ class ADBDevice(AdbDevice):
 
     @classmethod
     def setDevice(cls, serial: Optional[str] = None, transport_id: Optional[str] = None):
+        print("adbUtils.py,setDevice被调用到")
         ADBDevice.serial = serial or ADBDevice.serial
         ADBDevice.transport_id = transport_id or ADBDevice.transport_id
     

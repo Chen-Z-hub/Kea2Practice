@@ -165,6 +165,7 @@ _commands = [
 
 
 def main():
+    print("cli.py被调用到")
     parser = argparse.ArgumentParser(
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
@@ -208,7 +209,7 @@ def main():
     if args.subparser:
         actions[args.subparser](args)
         return
-
+    
     parser.print_help()
 
 
